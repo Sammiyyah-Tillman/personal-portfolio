@@ -1,4 +1,4 @@
-const themeToggle = document.querySelecctor('#theme-toggle');
+const themeToggle = document.querySelector('#theme-toggle');
 themeToggle.addEventListener('click',() => {
   const isDark = document.body.classList.toggle('darl-mode');
   themeToggle.setAttribute('aria-pressed', String(isDark));
