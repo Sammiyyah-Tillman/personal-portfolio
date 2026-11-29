@@ -28,6 +28,3 @@ li.appendChild(removeBtn);
     goalList.appendChild(li);
     goalInput.value = "";
   });
-}
-
-Sammiyyah Tillman
