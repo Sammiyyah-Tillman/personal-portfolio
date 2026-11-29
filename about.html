@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     
@@ -43,20 +44,23 @@
         <img src="image_d5b11def.jpg" alt="Cosmic Microphone" class="mic-img">
         <section class="home-box">
             <h2>Contact Me</h2>
-            <form action="#" method="POST">
+            <form id="contact-form"action="#" method="POST" novalidate>
                 <fieldset>
                     <legend>Contact Information</legend>
                      <div style="margin-bottom: 10px;">
                         <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" required>
+                        <input type="text" id="name" name="name" aria-describedby="name-error" required>
+                         <p id="name-error" class="error-msg" aria-live="polite"></p>
                      </div>
                     <div style="margin-bottom: 10px;">
                         <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" aria-describedby="email-error" required>
+                        <p id="email-error" class="error-msg" aria-live="polite"></p>
                     </div>
                     <div style="margin-bottom: 10px;">
                         <label for="subject">Subject:</label>
-                        <input type="text" id="subject" name="subject" required>
+                        <input type="text" id="subject" name="subject" aria-describedby="subject-error" required>
+                        <p id="subject-error" class="error-msg" aria-live="polite"></p>
                     </div>
                     <fieldset style="border: none; padding: 0; margin-bottom: 10px;">
                         <legend>Preferred Contact Method:</legend>
@@ -71,10 +75,12 @@
                     </fieldset>
           <div style="margin-bottom: 10px;">
             <label for="message">Message:</label>
-            <textarea id="message" name="message" rows="4" required></textarea>
+            <textarea id="message" name="message" rows="4" aria-describedby="message-error" required></textarea>
+              <p id="message-error" class="error-msg" aria-live="polite"></p>
           </div>
         </fieldset>
     <button type="submit" style="margin-top: 10px;">Submit</button>
+                <p id="form-status" aria-lives="polite"></p>
       </form>
     </section>
     </main>
