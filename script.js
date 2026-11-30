@@ -62,7 +62,7 @@ if(contactForm) {
   contactForm.addEventListener("submit", (event) => {
     let hasError = false;
 
-    fields.forEach({ input, error, message }) => {
+    fields.forEach(({ input, error, message }) => {
       if (input && error) {
         if (input.value.trim() === "") {
           event.preventDefault();
