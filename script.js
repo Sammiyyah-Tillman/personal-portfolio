@@ -27,5 +27,51 @@ const li = document.createElement("li");
 li.appendChild(removeBtn);
     goalList.appendChild(li);
     goalInput.value = "";
+    goalInput.style.borderColor = "";
+  });
+}
+const contactForm = document.querySelector("form");
+
+if(contactForm) {
+  const fields = [
+    {
+      input: document.querySelector("#name"),
+      error: document.querySelector("#name-error"),
+      message: "Please enter your name."
+    },
+    {
+      input: document.querySelector("#email"),
+      error: document.querySelector("#email-error"),
+      message: "Please enter your email address."
+    },
+    {
+      input: document.querySelector("#message"),
+      error: document.querySelector("#message-error"),
+      message: "Please enter a message."
+    }
+  ];
+  fields.forEach(({ input, error }) => {
+    if (input && error) {
+      input.addEventListener("input", () => {
+        if (input.value.trim() !== "") {
+          error.textContent = "";
+        }
+      });
+    }
+  });
+  contactForm.addEventListener("submit", (event) => {
+    let hasError = false;
+
+    fields.forEach({ input, error, message }) => {
+      if (input && error) {
+        if (input.value.trim() === "") {
+          event.preventDefault();
+          error.textContent = message;
+          hasError = true;
+        } else {
+          error.textContent = "";
+        }
+      }
+    });
   });
 }
