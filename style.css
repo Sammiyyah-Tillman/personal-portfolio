@@ -168,20 +168,31 @@ main button[type="submit"]:hover {
 :root {
   --bg-color: #E6E6E6;
   --main-color: #48489A;
+  --box-bg: rgba(230, 230, 230, 0.85);
+  --bg-image: url("light rose.png");
 }
 
 body.dark-mode {
-    --bg-color: #48489A;
-    --main-color: #E6E6E6;
+  --bg-color: #48489A;
+  --main-color: #E6E6E6;
+  --box-bg: rgba(72, 72, 154, 0.85);
+  --bg-image: url("dark rose.png");
 }
+
 h1,
 h2,
 h3 {
   color: var(--main-color);
   font-family: "Dancing Script", cursive;
 }
+
 body {
   background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--main-color);
   font-family: 'Nunito', sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -195,6 +206,10 @@ nav a {
 .home-box {
   border: 4px solid var(--main-color);
   padding: 24px;
+}
+
+h1, .intro, #hero, .home-box, nav, section, .project-card, main fieldset {
+  background-color: var(--box-bg);
 }
 
 #theme-toggle {
