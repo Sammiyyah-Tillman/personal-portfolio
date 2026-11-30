@@ -168,14 +168,14 @@ main button[type="submit"]:hover {
 :root {
   --bg-color: #E6E6E6;
   --main-color: #48489A;
-  --box-bg: rgba(230, 230, 230, 0.85);
+  --box-bg: rgba(72, 72, 154, 0.90);
   --bg-image: url("light rose.png");
 }
 
 body.dark-mode {
   --bg-color: #48489A;
   --main-color: #E6E6E6;
-  --box-bg: rgba(72, 72, 154, 0.85);
+  --box-bg: rgba(230, 230, 230, 0.90);
   --bg-image: url("dark rose.png");
 }
 
@@ -211,9 +211,12 @@ nav a {
 h1, .intro, #hero, .home-box, nav, section, .project-card, main fieldset {
   background-color: var(--box-bg);
 }
-
+header p {
+  display: incline-block;
+  padding: 6px 12px;
+  border-radius: 6px
+}
 #theme-toggle {
-  background-color: transparent;
   color: var(--main-color);
   border: 2px solid var(--main-color);
   padding: 6px 14px;
