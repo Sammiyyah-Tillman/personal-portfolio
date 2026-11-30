@@ -214,6 +214,7 @@ h1, header p, #theme-toggle, .intro, #hero, .home-box, nav, section, .project-ca
 header p {
   display: inline-block;
   padding: 6px 12px;
+  border: 2px solid var(--main-color);
   border-radius: 6px
 }
 #theme-toggle {
