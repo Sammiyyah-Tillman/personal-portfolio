@@ -44,7 +44,7 @@
         </section>
         <section>
             <h2>Contact Me</h2>
-            <form id="contact-form"action="#" method="POST" novalidate>
+            <form id="contact-form" novalidate>
                 <fieldset>
                     <legend>Contact Information</legend>
                      <div style="margin-bottom: 10px;">
@@ -99,10 +99,17 @@
             <button type="button" id="add-goal-btn">Add Goal</button>
             <ul id="goal-list"></ul>
         </section>
+        
     </main>
     <footer>
-        
     </footer>
+     <script>
+  document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("form-status").textContent = "Thanks for reaching out! Your message has been sent.";
+    this.reset();
+  });
+</script>
 </body>
 </html>
 
