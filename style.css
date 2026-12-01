@@ -88,13 +88,7 @@ section {
     align-items: flex-start;
   }
 }
-.mic-img {
-  width: 600px;
-  max-width: 100%;
-  height: auto;
-  flex-shrink: 0;
-  border-radius: 8px;
-}
+
 .project-container {
     display: flex;
     flex-direction: row;
@@ -223,4 +217,63 @@ header p {
   padding: 6px 14px;
   font-family: 'Nunito', sans-serif;
   cursor: pointer;
+}
+
+.contact-box {
+  border: 4px solid var(--main-color);
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 12px;
+  background-color: var(--box-bg);
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .contact-content {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.contact-photo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--main-color);
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h3 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+.contact-info p {
+  margin-bottom: 16px;
+}
+
+.email-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--main-color);
+  color: var(--bg-color) !important;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.email-btn:hover {
+  opacity: 0.9;
 }
