@@ -30,113 +30,6 @@ li.appendChild(removeBtn);
     goalInput.style.borderColor = "";
   });
 }
-const contactForm = document.querySelector("form");
-
-if(contactForm) {
-  const fields = [
-    {
-      input: document.querySelector("#name"),
-      error: document.querySelector("#name-error"),
-      message: "Please enter your name."
-    },
-    {
-      input: document.querySelector("#email"),
-      error: document.querySelector("#email-error"),
-      message: "Please enter your email address."
-    },
-    {
-      input: document.querySelector("#message"),
-      error: document.querySelector("#message-error"),
-      message: "Please enter a message."
-    }
-  ];
-  fields.forEach(({ input, error }) => {
-    if (input && error) {
-      input.addEventListener("input", () => {
-        if (input.value.trim() !== "") {
-          error.textContent = "";
-        }
-      });
-    }
-  });
-  contactForm.addEventListener("submit", (event) => {
-    let hasError = false;
-
-    fields.forEach(({ input, error, message }) => {
-      if (input && error) {
-        if (input.value.trim() === "") {
-          event.preventDefault();
-          error.textContent = message;
-          hasError = true;
-        } else {
-          error.textContent = "";
-        }
-      }
-    });
-  });
-}
-
-const form = document.querySelector("#contact-form");
-const nameInput = document.querySelector("#name");
-const email = document.querySelector("#email");
-const message = document.querySelector("#message");
-
-const nameError = document.querySelector("#name-error");
-const emailError = document.querySelector("#email-error");
-const messageError = document.querySelector("#message-error");
-const formStatus = document.querySelector("#form-status");
-
-const emailPattern = /^\S+@\S+\.\S+$/;
-
-if (form) {
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    formStatus.textContent = "";
-    let isValid = true;
-
-    if (nameInput.value.trim() === "") {
-      nameError.textContent = "Please enter your name.";
-      isValid = false;
-    } else {
-      nameError.textContent = "";
-    }
-    
-    const value = email.value.trim();
-    if (value === "") {
-      emailError.textContent = "Please enter your email.";
-      isValid = false;
-    } else if (!emailPattern.test(value)) {
-      emailError.textContent = "That doesn't look like an email.";
-      isValid = false;
-    } else {
-      emailError.textContent = "";
-    }
-
-    if (message.value.trim() === "") {
-      messageError.textContent = "Please enter a message.";
-      isValid = false;
-    } else {
-      messageError.textContent = "";
-    }
-
-    if (isValid) {
-      formStatus.textContent = "Thanks for reaching out! Your message has been sent.";
-      form.reset();
-    }
-  });
-
-  nameInput.addEventListener("input", function () {
-    nameError.textContent = "";
-  });
-
-  email.addEventListener("input", function () {
-    emailError.textContent = "";
-  });
-
-  message.addEventListener("input", function () {
-    messageError.textContent = "";
-  });
-}
 
 const url = "https://api.open-meteo.com/v1/forecast?latitude=36.17&longitude=-115.14&current=temperature_2m&temperature_unit=fahrenheit";
 const tempText = document.querySelector("#temp");
@@ -186,5 +79,46 @@ if (slideElements.length > 0) {
 
   slideElements.forEach(function (el) {
     observer.observe(el);
+  });
+}
+const form = document.querySelector("#contact-form");
+const requiredFields = document.querySelectorAll("#contact-form [required]");
+const email = document.querySelector("#email");
+const formStatus = document.querySelector("#form-status");
+const emailPattern = /^\S+@\S+\.\S+$/;
+
+if (form) {
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    formStatus.textContent = "";
+    let hasError = false;
+
+    requiredFields.forEach(function (field) {
+      const error = document.querySelector("#" + field.id + "-error");
+      if (field.value.trim() === "") {
+        error.textContent = "Please fill in this box";
+        field.setAttribute("aria-invalid", "true");
+        hasError = true;
+      }
+    });
+
+    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
+      document.querySelector("#email-error").textContent = "Please enter a valid email address";
+      email.setAttribute("aria-invalid", "true");
+      hasError = true;
+    }
+
+    if (!hasError) {
+      formStatus.textContent = "Thanks for reaching out! Your message has been sent.";
+      form.reset();
+    }
+  });
+
+  requiredFields.forEach(function (field) {
+    field.addEventListener("input", function () {
+      document.querySelector("#" + field.id + "-error").textContent = "";
+      field.removeAttribute("aria-invalid");
+    });
   });
 }
