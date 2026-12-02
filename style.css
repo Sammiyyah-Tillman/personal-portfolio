@@ -287,3 +287,39 @@ header p {
   opacity: 1;
   transform: translateX(0);
 }
+
+.error,
+#name-error,
+#email-error,
+#message-error {
+  color: #d90429;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 4px;
+}
+
+body.dark-mode .error,
+body.dark-mode #name-error,
+body.dark-mode #email-error,
+body.dark-mode #message-error {
+  color: #ff6b6b;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid #d90429 !important;
+}
+
+body.dark-mode [aria-invalid="true"] {
+  border: 2px solid #ff6b6b !important;
+}
+
+#form-status {
+  color: #1b7a3d;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+body.dark-mode #form-status {
+  color: #80ed99;
+}
