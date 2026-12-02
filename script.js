@@ -151,3 +151,40 @@ if (tempText) {
       tempText.textContent = data.current.temperature_2m + " °F";
     });
 }
+
+const webDevFacts = [
+  "The very first website ever created went live in August 1991 and is still online today.",
+  "JavaScript was created in just 10 days by Brendan Eich in May 1995.",
+  "CSS was first proposed in 1994 to separate a webpage's content from its visual design.",
+  "There are over 1.1 billion websites on the internet, though fewer than 20% are actively maintained.",
+  "The 404 error code means 'Not Found'—a server couldn't locate the requested webpage.",
+  "HTML stands for HyperText Markup Language, and it provides the skeleton for every webpage.",
+  "The first banner ad on the web appeared in 1994 and had a massive 44% click-through rate.",
+  "Responsive web design became essential after mobile web traffic surpassed desktop traffic worldwide."
+];
+
+const quoteDisplay = document.querySelector("#quote-display");
+const newQuoteBtn = document.querySelector("#new-quote-btn");
+
+if (newQuoteBtn && quoteDisplay) {
+  newQuoteBtn.addEventListener("click", function () {
+    const randomIndex = Math.floor(Math.random() * webDevFacts.length);
+    quoteDisplay.textContent = webDevFacts[randomIndex];
+  });
+}
+
+const slideElements = document.querySelectorAll(".slide-in-left");
+
+if (slideElements.length > 0) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  slideElements.forEach(function (el) {
+    observer.observe(el);
+  });
+}
