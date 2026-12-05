@@ -33,15 +33,25 @@ li.appendChild(removeBtn);
 
 const url = "https://api.open-meteo.com/v1/forecast?latitude=36.17&longitude=-115.14&current=temperature_2m&temperature_unit=fahrenheit";
 const tempText = document.querySelector("#temp");
+const statusText = document.querySelector("#status");
 
 if (tempText) {
   fetch(url)
     .then(function (response) {
-      return response.json(); 
+      if (!response.ok) {
+        throw new Error("Error " + response.status);
+      }
+      return response.json();
     })
     .then(function (data) {
-      console.log(data); 
       tempText.textContent = data.current.temperature_2m + " °F";
+      if (statusText) statusText.textContent = "";
+    })
+    .catch(function (error) {
+      tempText.textContent = "--";
+      if (statusText) {
+        statusText.textContent = "Sorry, the weather isn't available (" + error.message + ")";
+      }
     });
 }
 
@@ -84,20 +94,32 @@ if (slideElements.length > 0) {
 const form = document.querySelector("#contact-form");
 const requiredFields = document.querySelectorAll("#contact-form [required]");
 const email = document.querySelector("#email");
-const formStatus = document.querySelector("#form-status");
-const emailPattern = /^\S+@\S+\.\S+$/;
-
-if (form) {
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    formStatus.textContent = "";
-    let hasError = false;
+    const customMessages = {
+      name: "Please enter your name.",
+      email: "Please enter your email address.",
+      subject: "Please enter a subject.",
+      message: "Please enter a message."
+    };
 
     requiredFields.forEach(function (field) {
       const error = document.querySelector("#" + field.id + "-error");
       if (field.value.trim() === "") {
-        error.textContent = "Please fill in this box";
+        if (error) {
+          error.textContent = customMessages[field.id] || "Please fill in this field.";
+        }
+        field.setAttribute("aria-invalid", "true");
+        hasError = true;
+      }
+    });
+
+    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
+      const emailError = document.querySelector("#email-error");
+      if (emailError) {
+        emailError.textContent = "Please enter a valid email address with @ and a domain (e.g., name@example.com).";
+      }
+      email.setAttribute("aria-invalid", "true");
+      hasError = true;
+    }
         field.setAttribute("aria-invalid", "true");
         hasError = true;
       }
