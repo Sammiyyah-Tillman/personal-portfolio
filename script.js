@@ -94,6 +94,18 @@ if (slideElements.length > 0) {
 const form = document.querySelector("#contact-form");
 const requiredFields = document.querySelectorAll("#contact-form [required]");
 const email = document.querySelector("#email");
+const formStatus = document.querySelector("#form-status");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let hasError = false;
+
+    if (formStatus) {
+      formStatus.textContent = "";
+    }
+
     const customMessages = {
       name: "Please enter your name.",
       email: "Please enter your email address.",
@@ -112,32 +124,30 @@ const email = document.querySelector("#email");
       }
     });
 
-    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim() {
+    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
       const emailError = document.querySelector("#email-error");
       if (emailError) {
         emailError.textContent = "Please enter a valid email address with @ and a domain (e.g., name@example.com).";
       }
       email.setAttribute("aria-invalid", "true");
       hasError = true;
-      
-        field.setAttribute("aria-invalid", "true");
-        hasError = true;
-    });
-
-    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
-      document.querySelector("#email-error").textContent = "Please enter a valid email address";
-      email.setAttribute("aria-invalid", "true");
-      hasError = true;
     }
 
     if (!hasError) {
-      formStatus.textContent = "Thanks for reaching out! Your message has been sent.";
+      if (formStatus) {
+        formStatus.textContent = "Thanks for reaching out! Your message has been sent.";
+      }
       form.reset();
     }
   });
+}
 
-  requiredFields.forEach(function (field) {
-    field.addEventListener("input", function () {
-      document.querySelector("#" + field.id + "-error").textContent = "";
-      field.removeAttribute("aria-invalid");
-    });
+requiredFields.forEach(function (field) {
+  field.addEventListener("input", function () {
+    const error = document.querySelector("#" + field.id + "-error");
+    if (error) {
+      error.textContent = "";
+    }
+    field.removeAttribute("aria-invalid");
+  });
+});
