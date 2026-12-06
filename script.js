@@ -119,7 +119,7 @@ const email = document.querySelector("#email");
       }
       email.setAttribute("aria-invalid", "true");
       hasError = true;
-    }
+      
         field.setAttribute("aria-invalid", "true");
         hasError = true;
     });
@@ -141,5 +141,3 @@ const email = document.querySelector("#email");
       document.querySelector("#" + field.id + "-error").textContent = "";
       field.removeAttribute("aria-invalid");
     });
-  });
-}
