@@ -122,7 +122,6 @@ const email = document.querySelector("#email");
     }
         field.setAttribute("aria-invalid", "true");
         hasError = true;
-      }
     });
 
     if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
