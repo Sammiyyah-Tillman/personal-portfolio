@@ -112,7 +112,7 @@ const email = document.querySelector("#email");
       }
     });
 
-    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim())) {
+    if (email && email.value.trim() !== "" && !emailPattern.test(email.value.trim() {
       const emailError = document.querySelector("#email-error");
       if (emailError) {
         emailError.textContent = "Please enter a valid email address with @ and a domain (e.g., name@example.com).";
