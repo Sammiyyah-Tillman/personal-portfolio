@@ -169,4 +169,5 @@ requiredFields.forEach(function (field) {
     }
   });
 });
+  });
 }
