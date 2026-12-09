@@ -141,13 +141,73 @@ if (form) {
     }
   });
 }
+const form = document.querySelector("#contact-form");
+const requiredFields = document.querySelectorAll("#contact-form [required]");
+const email = document.querySelector("#email");
+const formStatus = document.querySelector("#form-status");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const customMessages = {
+  name: "Please enter your name.",
+  email: "Please enter your email address.",
+  subject: "Please enter a subject.",
+  message: "Please enter a message."
+};
+
+function validateField(field) {
+  const error = document.querySelector("#" + field.id + "-error");
+  const value = field.value.trim();
+
+  if (value === "") {
+    if (error) {
+      error.textContent = customMessages[field.id] || "Please fill in this field.";
+    }
+    field.setAttribute("aria-invalid", "true");
+    return false;
+  }
+
+  if (field.id === "email" && !emailPattern.test(value)) {
+    if (error) {
+      error.textContent = "Please enter a valid email address with @ and a domain (e.g., name@example.com).";
+    }
+    field.setAttribute("aria-invalid", "true");
+    return false;
+  }
+
+  if (error) {
+    error.textContent = "";
+  }
+  field.removeAttribute("aria-invalid");
+  return true;
+}
 
 requiredFields.forEach(function (field) {
   field.addEventListener("input", function () {
-    const error = document.querySelector("#" + field.id + "-error");
-    if (error) {
-      error.textContent = "";
-    }
-    field.removeAttribute("aria-invalid");
+    validateField(field);
   });
 });
+
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let hasError = false;
+
+    if (formStatus) {
+      formStatus.textContent = "";
+    }
+
+    requiredFields.forEach(function (field) {
+      const isValid = validateField(field);
+      if (!isValid) {
+        hasError = true;
+      }
+    });
+
+    if (!hasError) {
+      if (formStatus) {
+        formStatus.textContent = "Thanks for reaching out! Your message has been sent.";
+      }
+      form.reset();
+    }
+  });
+}
