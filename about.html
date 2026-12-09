@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About My Journey|Contact Me </title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -13,7 +6,14 @@
 <body>
     
     <header>
-        <h1>About me</h1>
+        <h1>About me</h1><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About My Journey|Contact Me </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect"
         <p>Curious? Here's A little about me!</p>
         <button id="theme-toggle" type="button" aria-pressed="false">Toggle Dark Mode</button>
         <nav>
@@ -49,12 +49,12 @@
                     <legend>Contact Information</legend>
                      <div style="margin-bottom: 10px;">
                         <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" aria-describedby="name-error" required>
+                        <input type="text" id="name" name="name" aria-describedby="name-error" autocomplete="name" required>
                          <p id="name-error" class="error-msg" aria-live="polite"></p>
                      </div>
                     <div style="margin-bottom: 10px;">
                         <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" aria-describedby="email-error" required>
+                        <input type="email" id="email" name="email" aria-describedby="email-error" autocomplete="email" required>
                         <p id="email-error" class="error-msg" aria-live="polite"></p>
                     </div>
                     <div style="margin-bottom: 10px;">
