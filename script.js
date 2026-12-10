@@ -98,6 +98,12 @@ const formStatus = document.querySelector("#form-status");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 if (form) {
+   const customMessages = {
+      name: "Please enter your name.",
+      email: "Please enter your email address.",
+      subject: "Please enter a subject.",
+      message: "Please enter a message."
+    };
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     let hasError = false;
@@ -106,12 +112,6 @@ if (form) {
       formStatus.textContent = "";
     }
 
-    const customMessages = {
-      name: "Please enter your name.",
-      email: "Please enter your email address.",
-      subject: "Please enter a subject.",
-      message: "Please enter a message."
-    };
 requiredFields.forEach(function (field) {
   const error = document.querySelector("#" + field.id + "-error");
   const value = field.value.trim();
@@ -141,7 +141,8 @@ requiredFields.forEach(function (field) {
     field.removeAttribute("aria-invalid");
   }
 });
-    requiredFields.forEach(function (field) {
+  });
+   requiredFields.forEach(function (field) {
   field.addEventListener("input", function () {
     const error = document.querySelector("#" + field.id + "-error");
     const value = field.value.trim();
@@ -169,5 +170,4 @@ requiredFields.forEach(function (field) {
     }
   });
 });
-  });
 }
