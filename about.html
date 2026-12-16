@@ -41,45 +41,45 @@
             <p>Music, creativity, and self-improvement drive everything I do. When I'm coding, listening to music helps me get into the creative flow and design unique layouts.</p>
             <p>My goal is to continue mastering HTML, CSS, and modern web tools so I can build a strong career in web development.</p>
         </section>
-        <section>
-            <h2>Contact Me</h2>
-            <form id="contact-form" novalidate>
-                <fieldset>
-                    <legend>Contact Information</legend>
-                     <div style="margin-bottom: 10px;">
-                        <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" aria-describedby="name-error" autocomplete="name" required>
-                         <p id="name-error" class="error-msg" aria-live="polite"></p>
-                     </div>
-                    <div style="margin-bottom: 10px;">
-                        <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" aria-describedby="email-error" autocomplete="email" required>
-                        <p id="email-error" class="error-msg" aria-live="polite"></p>
-                    </div>
-                    <div style="margin-bottom: 10px;">
-                        <label for="subject">Subject:</label>
-                        <input type="text" id="subject" name="subject" aria-describedby="subject-error" required>
-                        <p id="subject-error" class="error-msg" aria-live="polite"></p>
-                    </div>
-                    <fieldset style="border: none; padding: 0; margin-bottom: 10px;">
-                        <legend>Preferred Contact Method:</legend>
-                    <div>
-                        <input type="radio" id="pref-email" name="contact-pref" value="email" checked>
-                        <label for="pref-email">Email</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="pref-phone" name="contact-pref" value="phone">
-                        <label for="pref-phone">Phone</label>
-                    </div>
-                    </fieldset>
-          <div style="margin-bottom: 10px;">
+      <section>
+      <h2>Contact Me</h2>
+      <form id="contact-form" novalidate>
+        <fieldset>
+          <legend>Contact Information</legend>
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" aria-describedby="name-error" required>
+            <p id="name-error" class="error-msg" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" aria-describedby="email-error" required>
+            <p id="email-error" class="error-msg" aria-live="polite"></p>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" aria-describedby="subject-error" required>
+            <p id="subject-error" class="error-msg" aria-live="polite"></p>
+          </div>
+          <fieldset class="contact-method-fieldset">
+            <legend>Preferred Contact Method:</legend>
+            <div>
+              <input type="radio" id="pref-email" name="contact-pref" value="email" checked>
+              <label for="pref-email">Email</label>
+            </div>
+            <div>
+              <input type="radio" id="pref-phone" name="contact-pref" value="phone">
+              <label for="pref-phone">Phone</label>
+            </div>
+          </fieldset>
+          <div class="form-group">
             <label for="message">Message:</label>
             <textarea id="message" name="message" rows="4" aria-describedby="message-error" required></textarea>
-              <p id="message-error" class="error-msg" aria-live="polite"></p>
+            <p id="message-error" class="error-msg" aria-live="polite"></p>
           </div>
         </fieldset>
-    <button type="submit" style="margin-top: 10px;">Submit</button>
-                <p id="form-status" aria-live="polite"></p>
+        <button type="submit" class="submit-btn">Submit</button>
+        <p id="form-status" aria-live="polite"></p>
       </form>
     </section>
         <section class="contact-box">
