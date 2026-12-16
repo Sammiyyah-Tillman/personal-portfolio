@@ -163,14 +163,14 @@ main button[type="submit"]:hover {
   --bg-color: #E6E6E6;
   --main-color: #48489A;
   --box-bg: rgba(230, 230, 230, 0.90);
-  --bg-image: url("light rose.png");
+  --bg-image: url("lightrose.png");
 }
 
 body.dark-mode {
   --bg-color: #48489A;
   --main-color: #E6E6E6;
   --box-bg: rgba(72, 72, 154, 0.90);
-  --bg-image: url("dark rose.png");
+  --bg-image: url("darkrose.png");
 }
 
 h1,
