@@ -323,3 +323,16 @@ body.dark-mode [aria-invalid="true"] {
 body.dark-mode #form-status {
   color: #80ed99;
 }
+.form-group {
+  margin-bottom: 10px;
+}
+
+.contact-method-fieldset {
+  border: none;
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.submit-btn {
+  margin-top: 10px;
+}
